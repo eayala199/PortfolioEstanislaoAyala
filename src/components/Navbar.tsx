@@ -27,6 +27,7 @@ export default function Navbar() {
     { href: "/", label: t.nav.home },
     { href: "/career", label: t.nav.career },
     { href: "/skills", label: t.nav.skills },
+    { href: "/projects", label: t.nav.projects },
     { href: "/contact", label: t.nav.contact },
   ];
 

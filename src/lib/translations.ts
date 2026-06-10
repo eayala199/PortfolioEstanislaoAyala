@@ -6,6 +6,7 @@ export const translations = {
       home: "Inicio",
       career: "Carrera",
       skills: "Habilidades",
+      projects: "Proyectos",
       contact: "Contacto",
     },
     home: {
@@ -60,12 +61,22 @@ export const translations = {
       location_value: "Tucumán, Argentina",
       open_to: "Abierto a oportunidades remotas y presenciales",
     },
+    projects: {
+      title: "Proyectos",
+      subtitle: "Algunas cosas que construí por mi cuenta",
+      live_demo: "Ver demo",
+      view_code: "Ver código",
+      pokedex_title: "Pokédex",
+      pokedex_desc:
+        "Aplicación web que consume la PokéAPI para listar, buscar y filtrar Pokémon. Incluye detalle de cada Pokémon con estadísticas, tipos y evoluciones.",
+    },
   },
   en: {
     nav: {
       home: "Home",
       career: "Career",
       skills: "Skills",
+      projects: "Projects",
       contact: "Contact",
     },
     home: {
@@ -119,6 +130,15 @@ export const translations = {
       location: "Location",
       location_value: "Tucumán, Argentina",
       open_to: "Open to remote and on-site opportunities",
+    },
+    projects: {
+      title: "Projects",
+      subtitle: "Some things I built on my own",
+      live_demo: "Live demo",
+      view_code: "View code",
+      pokedex_title: "Pokédex",
+      pokedex_desc:
+        "Web app that consumes the PokéAPI to list, search, and filter Pokémon. Includes individual Pokémon details with stats, types, and evolutions.",
     },
   },
 } as const;

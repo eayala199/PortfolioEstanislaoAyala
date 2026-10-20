@@ -3,7 +3,7 @@
 import { useLang } from "@/context/LanguageContext";
 import { motion } from "framer-motion";
 import AnimatedSection from "@/components/AnimatedSection";
-import { Briefcase, GraduationCap, Award, MapPin, Calendar, ExternalLink } from "lucide-react";
+import { Briefcase, GraduationCap, Award, MapPin, Calendar } from "lucide-react";
 
 interface Experience {
   role: { es: string; en: string };
@@ -14,7 +14,6 @@ interface Experience {
   description: { es: string[]; en: string[] };
   tech?: string[];
   current?: boolean;
-  link?: string;
 }
 
 interface Education {
@@ -182,71 +181,63 @@ export default function CareerPage() {
   const { lang, t } = useLang();
 
   return (
-    <div className="relative overflow-hidden pt-24 pb-32">
-      {/* Blobs */}
-      <div className="blob w-[500px] h-[500px] bg-indigo-500 -top-20 -right-40" />
-      <div className="blob w-[400px] h-[400px] bg-cyan-500 bottom-40 -left-40" />
-
+    <div className="pt-24 pb-32">
       <div className="max-w-4xl mx-auto px-6">
         {/* Header */}
-        <AnimatedSection className="text-center mb-20">
+        <AnimatedSection className="mb-16">
           <h1 className="section-title">{t.career.title}</h1>
           <p className="section-subtitle">{t.career.subtitle}</p>
         </AnimatedSection>
 
         {/* Work Experience */}
-        <section className="mb-24">
+        <section className="mb-20">
           <AnimatedSection>
-            <div className="flex items-center gap-3 mb-12">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/30">
-                <Briefcase size={18} className="text-white" />
+            <div className="flex items-center gap-3 mb-10">
+              <div className="w-8 h-8 rounded-md bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                <Briefcase size={15} className="text-white" />
               </div>
-              <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">
+              <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
                 {t.career.experience}
               </h2>
             </div>
           </AnimatedSection>
 
           <div className="relative pl-8">
-            {/* Timeline line */}
             <div className="timeline-line" />
-
-            <div className="space-y-10">
+            <div className="space-y-8">
               {experiences.map((exp, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
                   <motion.div
-                    whileHover={{ x: 4 }}
-                    className="relative glass-card p-6 hover:border-cyan-500/30 dark:hover:border-cyan-400/20 transition-all duration-300"
+                    whileHover={{ x: 3 }}
+                    className="relative glass-card p-6 hover:border-emerald-500/20 dark:hover:border-emerald-400/20 transition-colors duration-200"
                   >
                     {/* Timeline dot */}
                     <div
-                      className={`absolute -left-[2.35rem] top-6 w-4 h-4 rounded-full border-2 border-cyan-500 ${
-                        exp.current
-                          ? "bg-cyan-500 shadow-lg shadow-cyan-500/50"
-                          : "bg-white dark:bg-slate-950"
+                      className={`absolute -left-[2.35rem] top-6 w-4 h-4 rounded-full border-2 border-emerald-500 ${
+                        exp.current ? "bg-emerald-500" : "bg-white dark:bg-zinc-950"
                       }`}
                     />
                     {exp.current && (
-                      <div className="absolute -left-[2.35rem] top-6 w-4 h-4 rounded-full bg-cyan-500 animate-ping opacity-30" />
+                      <div className="absolute -left-[2.35rem] top-6 w-4 h-4 rounded-full bg-emerald-500 animate-ping opacity-30" />
                     )}
 
                     <div className="flex flex-wrap items-start justify-between gap-4 mb-4">
                       <div>
                         <div className="flex items-center gap-2 mb-1">
-                          <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100">
+                          <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50">
                             {exp.role[lang]}
                           </h3>
                           {exp.current && (
-                            <span className="px-2 py-0.5 rounded-full text-xs font-semibold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/20">
+                            <span className="px-2 py-0.5 rounded text-xs font-medium text-emerald-600 dark:text-emerald-400 border border-emerald-500/30">
                               {t.career.present}
                             </span>
                           )}
                         </div>
-                        <p className="text-base font-semibold gradient-text">
+                        <p className="text-base font-semibold text-emerald-500 dark:text-emerald-400">
                           {exp.company}
                         </p>
                       </div>
-                      <div className="text-right text-sm text-slate-500 dark:text-slate-400 space-y-1">
+                      <div className="text-right text-sm text-zinc-500 dark:text-zinc-400 space-y-1">
                         <div className="flex items-center justify-end gap-1.5">
                           <Calendar size={12} />
                           <span>{exp.period[lang]}</span>
@@ -255,7 +246,7 @@ export default function CareerPage() {
                           <MapPin size={12} />
                           <span>{exp.location[lang]}</span>
                           {exp.remote && (
-                            <span className="px-1.5 py-0.5 rounded text-xs bg-slate-100 dark:bg-slate-800 font-medium">
+                            <span className="px-1.5 py-0.5 rounded text-xs bg-zinc-100 dark:bg-zinc-800 font-medium">
                               {t.career.remote}
                             </span>
                           )}
@@ -265,11 +256,8 @@ export default function CareerPage() {
 
                     <ul className="space-y-2 mb-4">
                       {exp.description[lang].map((desc, j) => (
-                        <li
-                          key={j}
-                          className="flex gap-2 text-sm text-slate-600 dark:text-slate-400"
-                        >
-                          <span className="text-cyan-500 mt-1 shrink-0">▸</span>
+                        <li key={j} className="flex gap-2 text-sm text-zinc-600 dark:text-zinc-400">
+                          <span className="text-emerald-500 mt-1 shrink-0">▸</span>
                           {desc}
                         </li>
                       ))}
@@ -277,12 +265,12 @@ export default function CareerPage() {
 
                     {exp.tech && (
                       <div className="flex flex-wrap gap-2">
-                        {exp.tech.map((t) => (
+                        {exp.tech.map((tag) => (
                           <span
-                            key={t}
-                            className="px-2 py-1 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800/80 text-slate-600 dark:text-slate-300"
+                            key={tag}
+                            className="px-2 py-1 rounded text-xs font-medium bg-zinc-100 dark:bg-zinc-800 text-zinc-600 dark:text-zinc-300"
                           >
-                            {t}
+                            {tag}
                           </span>
                         ))}
                       </div>
@@ -295,13 +283,13 @@ export default function CareerPage() {
         </section>
 
         {/* Education */}
-        <section className="mb-24">
+        <section className="mb-20">
           <AnimatedSection>
-            <div className="flex items-center gap-3 mb-12">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-indigo-500 to-violet-600 flex items-center justify-center shadow-lg shadow-indigo-500/30">
-                <GraduationCap size={18} className="text-white" />
+            <div className="flex items-center gap-3 mb-10">
+              <div className="w-8 h-8 rounded-md bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                <GraduationCap size={15} className="text-white" />
               </div>
-              <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">
+              <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
                 {t.career.education}
               </h2>
             </div>
@@ -309,35 +297,35 @@ export default function CareerPage() {
 
           <div className="relative pl-8">
             <div className="timeline-line" />
-            <div className="space-y-8">
+            <div className="space-y-6">
               {education.map((edu, i) => (
                 <AnimatedSection key={i} delay={i * 0.1}>
                   <motion.div
-                    whileHover={{ x: 4 }}
-                    className="relative glass-card p-6 hover:border-indigo-500/30 dark:hover:border-indigo-400/20 transition-all duration-300"
+                    whileHover={{ x: 3 }}
+                    className="relative glass-card p-6 hover:border-emerald-500/20 dark:hover:border-emerald-400/20 transition-colors duration-200"
                   >
-                    <div className="absolute -left-[2.35rem] top-6 w-4 h-4 rounded-full border-2 border-indigo-500 bg-white dark:bg-slate-950" />
+                    <div className="absolute -left-[2.35rem] top-6 w-4 h-4 rounded-full border-2 border-emerald-500 bg-white dark:bg-zinc-950" />
 
                     <div className="flex flex-wrap items-start justify-between gap-4 mb-3">
                       <div>
-                        <h3 className="text-lg font-bold text-slate-800 dark:text-slate-100 mb-1">
+                        <h3 className="text-lg font-bold text-zinc-900 dark:text-zinc-50 mb-1">
                           {edu.degree[lang]}
                         </h3>
-                        <p className="font-semibold text-indigo-500 dark:text-indigo-400">
+                        <p className="font-semibold text-emerald-500 dark:text-emerald-400">
                           {edu.school}
                         </p>
                         {edu.backed && (
-                          <p className="text-xs text-slate-400 dark:text-slate-500 mt-1">
+                          <p className="text-xs text-zinc-400 dark:text-zinc-500 mt-1">
                             Avalado por {edu.backed}
                           </p>
                         )}
                       </div>
-                      <div className="flex items-center gap-1.5 text-sm text-slate-500 dark:text-slate-400">
+                      <div className="flex items-center gap-1.5 text-sm text-zinc-500 dark:text-zinc-400">
                         <Calendar size={12} />
                         <span>{edu.period}</span>
                       </div>
                     </div>
-                    <p className="text-sm text-slate-600 dark:text-slate-400">
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400">
                       {edu.description[lang]}
                     </p>
                   </motion.div>
@@ -350,11 +338,11 @@ export default function CareerPage() {
         {/* Certifications */}
         <section>
           <AnimatedSection>
-            <div className="flex items-center gap-3 mb-12">
-              <div className="w-10 h-10 rounded-xl bg-gradient-to-br from-violet-500 to-pink-600 flex items-center justify-center shadow-lg shadow-violet-500/30">
-                <Award size={18} className="text-white" />
+            <div className="flex items-center gap-3 mb-10">
+              <div className="w-8 h-8 rounded-md bg-emerald-500 flex items-center justify-center flex-shrink-0">
+                <Award size={15} className="text-white" />
               </div>
-              <h2 className="text-2xl font-bold text-slate-800 dark:text-slate-100">
+              <h2 className="text-2xl font-bold text-zinc-900 dark:text-zinc-50">
                 {t.career.certifications}
               </h2>
             </div>
@@ -364,17 +352,17 @@ export default function CareerPage() {
             {certifications.map((cert, i) => (
               <AnimatedSection key={i} delay={i * 0.1}>
                 <motion.div
-                  whileHover={{ y: -3, scale: 1.01 }}
-                  className="glass-card p-5 hover:border-violet-500/30 dark:hover:border-violet-400/20 transition-all duration-300"
+                  whileHover={{ y: -2 }}
+                  className="glass-card p-5 hover:border-emerald-500/20 dark:hover:border-emerald-400/20 transition-colors duration-200"
                 >
-                  <p className="font-semibold text-slate-800 dark:text-slate-100 text-sm mb-1">
+                  <p className="font-semibold text-zinc-900 dark:text-zinc-50 text-sm mb-1">
                     {cert.name}
                   </p>
                   <div className="flex items-center justify-between">
-                    <p className="text-xs text-violet-500 dark:text-violet-400 font-medium">
+                    <p className="text-xs text-emerald-500 dark:text-emerald-400 font-medium">
                       {cert.org}
                     </p>
-                    <p className="text-xs text-slate-400 dark:text-slate-500">
+                    <p className="text-xs text-zinc-400 dark:text-zinc-500">
                       {cert.date[lang]}
                     </p>
                   </div>

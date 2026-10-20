@@ -40,14 +40,14 @@ export default function Navbar() {
       transition={{ duration: 0.6, ease: "easeOut" }}
       className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
         scrolled
-          ? "glass shadow-lg shadow-black/5 dark:shadow-black/20"
+          ? "glass"
           : "bg-transparent"
       }`}
     >
       <nav className="max-w-6xl mx-auto px-6 h-16 flex items-center justify-between">
         {/* Logo */}
         <Link href="/" className="flex items-center group">
-          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-cyan-500 to-indigo-600 flex items-center justify-center shadow-lg shadow-cyan-500/30 group-hover:scale-105 transition-transform">
+          <div className="w-9 h-9 rounded-lg bg-emerald-500 flex items-center justify-center group-hover:scale-105 transition-transform">
             <span className="text-white font-bold text-sm">EA</span>
           </div>
         </Link>
@@ -62,14 +62,14 @@ export default function Navbar() {
                   href={href}
                   className={`relative px-4 py-2 rounded-lg text-sm font-medium transition-colors duration-200 ${
                     active
-                      ? "text-cyan-500 dark:text-cyan-400"
-                      : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+                      ? "text-emerald-500 dark:text-emerald-400"
+                      : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
                   }`}
                 >
                   {active && (
                     <motion.span
                       layoutId="nav-pill"
-                      className="absolute inset-0 bg-cyan-500/10 dark:bg-cyan-400/10 rounded-lg"
+                      className="absolute inset-0 bg-emerald-500/10 dark:bg-emerald-400/10 rounded-lg"
                     />
                   )}
                   <span className="relative">{label}</span>
@@ -85,7 +85,7 @@ export default function Navbar() {
           {mounted && (
             <button
               onClick={() => setLang(lang === "es" ? "en" : "es")}
-              className="px-3 py-1.5 rounded-lg text-xs font-bold border border-slate-200 dark:border-slate-700 text-slate-600 dark:text-slate-400 hover:border-cyan-500 hover:text-cyan-500 dark:hover:border-cyan-400 dark:hover:text-cyan-400 transition-all duration-200"
+              className="px-3 py-1.5 rounded-lg text-xs font-bold border border-zinc-200 dark:border-zinc-700 text-zinc-600 dark:text-zinc-400 hover:border-emerald-500 hover:text-emerald-500 dark:hover:border-emerald-400 dark:hover:text-emerald-400 transition-colors duration-150"
               aria-label="Toggle language"
             >
               {lang === "es" ? "EN" : "ES"}
@@ -96,7 +96,7 @@ export default function Navbar() {
           {mounted && (
             <button
               onClick={() => setTheme(isDark ? "light" : "dark")}
-              className="w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-400 hover:border-cyan-500 hover:text-cyan-500 dark:hover:border-cyan-400 dark:hover:text-cyan-400 transition-all duration-200"
+              className="w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-400 hover:border-emerald-500 hover:text-emerald-500 dark:hover:border-emerald-400 dark:hover:text-emerald-400 transition-colors duration-150"
               aria-label="Toggle theme"
             >
               {isDark ? <Sun size={16} /> : <Moon size={16} />}
@@ -106,7 +106,7 @@ export default function Navbar() {
           {/* Mobile menu button */}
           <button
             onClick={() => setMenuOpen(!menuOpen)}
-            className="md:hidden w-9 h-9 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-600 dark:text-slate-400"
+            className="md:hidden w-9 h-9 rounded-lg border border-zinc-200 dark:border-zinc-700 flex items-center justify-center text-zinc-600 dark:text-zinc-400"
           >
             {menuOpen ? <X size={16} /> : <Menu size={16} />}
           </button>
@@ -130,8 +130,8 @@ export default function Navbar() {
                     onClick={() => setMenuOpen(false)}
                     className={`block px-4 py-2.5 rounded-lg text-sm font-medium transition-colors ${
                       pathname === href
-                        ? "bg-cyan-500/10 text-cyan-500 dark:text-cyan-400"
-                        : "text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-100"
+                        ? "bg-emerald-500/10 text-emerald-500 dark:text-emerald-400"
+                        : "text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-100"
                     }`}
                   >
                     {label}

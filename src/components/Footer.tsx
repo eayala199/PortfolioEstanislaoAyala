@@ -4,14 +4,14 @@ import { Linkedin, MapPin } from "lucide-react";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-slate-200 dark:border-slate-800 bg-white/50 dark:bg-slate-950/50 backdrop-blur-sm">
+    <footer className="border-t border-zinc-200 dark:border-zinc-800 bg-white dark:bg-zinc-950">
       <div className="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
-        <div className="flex items-center gap-2 text-slate-500 dark:text-slate-400 text-sm">
-          <MapPin size={14} className="text-cyan-500" />
+        <div className="flex items-center gap-2 text-zinc-500 dark:text-zinc-400 text-sm">
+          <MapPin size={14} className="text-emerald-500" />
           <span>Tucumán, Argentina</span>
         </div>
 
-        <p className="text-slate-400 dark:text-slate-600 text-sm">
+        <p className="text-zinc-400 dark:text-zinc-600 text-sm">
           © {new Date().getFullYear()} Estanislao Ayala
         </p>
 
@@ -20,7 +20,7 @@ export default function Footer() {
             href="https://linkedin.com/in/estanislao-ayala-b65a33203"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:border-cyan-500 hover:text-cyan-500 dark:hover:border-cyan-400 dark:hover:text-cyan-400 transition-all duration-200"
+            className="w-8 h-8 rounded-lg border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:border-emerald-500 hover:text-emerald-500 dark:hover:border-emerald-400 dark:hover:text-emerald-400 transition-colors duration-150"
             aria-label="LinkedIn"
           >
             <Linkedin size={14} />
@@ -29,7 +29,7 @@ export default function Footer() {
             href="https://github.com/eayala199"
             target="_blank"
             rel="noopener noreferrer"
-            className="w-8 h-8 rounded-lg border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500 dark:text-slate-400 hover:border-slate-500 hover:text-slate-900 dark:hover:border-slate-400 dark:hover:text-slate-100 transition-all duration-200"
+            className="w-8 h-8 rounded-lg border border-zinc-200 dark:border-zinc-800 flex items-center justify-center text-zinc-500 dark:text-zinc-400 hover:border-zinc-800 hover:text-zinc-900 dark:hover:border-zinc-300 dark:hover:text-zinc-100 transition-colors duration-150"
             aria-label="GitHub"
           >
             <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">

@@ -12,10 +12,10 @@ export const translations = {
     home: {
       greeting: "Hola, soy",
       name: "Estanislao Ayala",
-      title: "Frontend Developer",
+      title: "Frontend & Mobile Developer",
       subtitle: "Web UI Developer",
       summary:
-        "Más de 5 años construyendo interfaces modernas, escalables y accesibles. Especializado en React, TypeScript, Redux y Design Systems. Actualmente en Globant trabajando con clientes internacionales.",
+        "Más de 5 años construyendo interfaces modernas, escalables y accesibles, hoy ampliando hacia el desarrollo mobile. Especializado en React, TypeScript, Redux y Design Systems. En Globant trabajo en proyectos web y mobile para clientes internacionales.",
       cta_career: "Ver mi carrera",
       cta_skills: "Mis habilidades",
       cta_contact: "Contactame",
@@ -38,6 +38,7 @@ export const translations = {
       subtitle: "Stack técnico y competencias profesionales",
       languages: "Lenguajes",
       frameworks: "Frameworks & Librerías",
+      mobile: "Mobile",
       design_systems: "Design Systems",
       tools: "Herramientas",
       databases: "Bases de datos",
@@ -63,12 +64,16 @@ export const translations = {
     },
     projects: {
       title: "Proyectos",
-      subtitle: "Algunas cosas que construí por mi cuenta",
+      subtitle: "Cosas que construí, personal y para clientes",
       live_demo: "Ver demo",
       view_code: "Ver código",
+      client_project: "Proyecto cliente",
       pokedex_title: "Pokédex",
       pokedex_desc:
         "Aplicación web que consume la PokéAPI para listar, buscar y filtrar Pokémon. Incluye detalle de cada Pokémon con estadísticas, tipos y evoluciones.",
+      fernandoayala_title: "Fernando Ayala – Broker Inmobiliario",
+      fernandoayala_desc:
+        "Sitio web para un broker inmobiliario en Tucumán. Incluye buscador de propiedades con filtros, servicio de tasación, páginas de servicios para propietarios, compradores e inversores, y contacto directo por WhatsApp.",
     },
   },
   en: {
@@ -82,10 +87,10 @@ export const translations = {
     home: {
       greeting: "Hi, I'm",
       name: "Estanislao Ayala",
-      title: "Frontend Developer",
+      title: "Frontend & Mobile Developer",
       subtitle: "Web UI Developer",
       summary:
-        "5+ years building modern, scalable, and accessible user interfaces. Specialized in React, TypeScript, Redux, and Design Systems. Currently at Globant working with international clients.",
+        "5+ years building modern, scalable, and accessible interfaces, now extending into mobile development. Specialized in React, TypeScript, Redux, and Design Systems. At Globant I work on web and mobile projects for international clients.",
       cta_career: "View my career",
       cta_skills: "My skills",
       cta_contact: "Contact me",
@@ -108,6 +113,7 @@ export const translations = {
       subtitle: "Technical stack and professional competencies",
       languages: "Languages",
       frameworks: "Frameworks & Libraries",
+      mobile: "Mobile",
       design_systems: "Design Systems",
       tools: "Tools",
       databases: "Databases",
@@ -133,12 +139,16 @@ export const translations = {
     },
     projects: {
       title: "Projects",
-      subtitle: "Some things I built on my own",
+      subtitle: "Things I built, personal and for clients",
       live_demo: "Live demo",
       view_code: "View code",
+      client_project: "Client project",
       pokedex_title: "Pokédex",
       pokedex_desc:
         "Web app that consumes the PokéAPI to list, search, and filter Pokémon. Includes individual Pokémon details with stats, types, and evolutions.",
+      fernandoayala_title: "Fernando Ayala – Real Estate Broker",
+      fernandoayala_desc:
+        "Website for a real estate broker in Tucumán, Argentina. Features a property search with filters, a valuation service, pages for owners, buyers and investors, and direct WhatsApp contact.",
     },
   },
 } as const;

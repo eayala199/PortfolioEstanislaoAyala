@@ -15,6 +15,7 @@ const skillGroups: { key: string; skills: Skill[] }[] = [
     skills: [
       { name: "JavaScript (ES6+)", level: 95 },
       { name: "TypeScript", level: 90 },
+      { name: "Kotlin", level: 82 },
       { name: "HTML5", level: 96 },
       { name: "CSS3 / Sass", level: 92 },
       { name: "Java", level: 60 },
@@ -27,9 +28,18 @@ const skillGroups: { key: string; skills: Skill[] }[] = [
       { name: "React.js", level: 95 },
       { name: "Next.js", level: 85 },
       { name: "Redux / Redux Toolkit", level: 88 },
+      { name: "Zustand", level: 80 },
       { name: "Bootstrap", level: 85 },
       { name: "styled-components", level: 84 },
       { name: "Spring Boot", level: 55 },
+    ],
+  },
+  {
+    key: "mobile",
+    skills: [
+      { name: "Jetpack Compose", level: 80 },
+      { name: "Compose Multiplatform", level: 75 },
+      { name: "Android Studio", level: 80 },
     ],
   },
   {
@@ -45,6 +55,8 @@ const skillGroups: { key: string; skills: Skill[] }[] = [
     key: "tools",
     skills: [
       { name: "Git / GitHub / GitLab", level: 90 },
+      { name: "Azure DevOps", level: 85 },
+      { name: "Claude Code", level: 92 },
       { name: "Figma", level: 70 },
       { name: "Postman", level: 80 },
       { name: "JIRA / Confluence", level: 82 },

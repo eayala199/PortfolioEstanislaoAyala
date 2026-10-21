@@ -11,6 +11,12 @@ const projects = [
     url: "https://pokedex-vjpp.vercel.app/",
     tech: ["React", "TypeScript", "PokéAPI", "CSS Modules"],
   },
+  {
+    key: "fernandoayala",
+    url: "https://fernandoayala.vercel.app/",
+    tech: ["Next.js", "TypeScript", "React", "Vercel"],
+    client: true,
+  },
 ];
 
 export default function ProjectsPage() {
@@ -26,23 +32,38 @@ export default function ProjectsPage() {
         </AnimatedSection>
 
         {/* Projects grid */}
-        <div className="max-w-2xl">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {projects.map((project, i) => {
-            const title = project.key === "pokedex" ? t.projects.pokedex_title : "";
-            const desc = project.key === "pokedex" ? t.projects.pokedex_desc : "";
+            const titles: Record<string, string> = {
+              pokedex: t.projects.pokedex_title,
+              fernandoayala: t.projects.fernandoayala_title,
+            };
+            const descs: Record<string, string> = {
+              pokedex: t.projects.pokedex_desc,
+              fernandoayala: t.projects.fernandoayala_desc,
+            };
+            const title = titles[project.key] ?? "";
+            const desc = descs[project.key] ?? "";
 
             return (
               <AnimatedSection key={project.key} delay={i * 0.1}>
                 <motion.div
                   whileHover={{ y: -4 }}
                   transition={{ duration: 0.2 }}
-                  className="glass-card p-6 hover:border-emerald-500/20 dark:hover:border-emerald-400/20 transition-colors duration-200 group"
+                  className="glass-card p-6 hover:border-emerald-500/20 dark:hover:border-emerald-400/20 transition-colors duration-200 group h-full flex flex-col"
                 >
                   {/* Title + live link */}
                   <div className="flex items-start justify-between gap-3 mb-3">
-                    <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50">
-                      {title}
-                    </h2>
+                    <div>
+                      <h2 className="text-xl font-bold text-zinc-900 dark:text-zinc-50 mb-1">
+                        {title}
+                      </h2>
+                      {"client" in project && project.client && (
+                        <span className="text-xs font-medium text-zinc-400 dark:text-zinc-500">
+                          {t.projects.client_project}
+                        </span>
+                      )}
+                    </div>
                     <a
                       href={project.url}
                       target="_blank"
@@ -55,7 +76,7 @@ export default function ProjectsPage() {
                   </div>
 
                   {/* Description */}
-                  <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed mb-5">
+                  <p className="text-zinc-500 dark:text-zinc-400 text-sm leading-relaxed mb-5 flex-1">
                     {desc}
                   </p>
 
